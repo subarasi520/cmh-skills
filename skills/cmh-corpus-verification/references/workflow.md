@@ -11,7 +11,7 @@ of order: running the models first and adding definitions, human baselines and r
 Write down:
 
 - the **unit** (one row of the final table): a concept, a word form, a document, a speaker;
-- the **property** a reader judges for each instance (a sense, a category, a stance, a frame);
+- the **property** a reader judges for each instance (a category, a theme, a stance, a type of event, a sense);
 - the **claim type**: how instance judgments become a claim (earliest attested instance, share
   per group, presence, comparison, coded variable in a model). See `scenarios.md`;
 - the **observation window** of every source, and what a value at the edge of a window means.

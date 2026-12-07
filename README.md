@@ -2,11 +2,15 @@
 
 [中文说明](README.zh-CN.md)
 
-**Version 1.0.0** · [Changelog](CHANGELOG.md)
+**Version 1.1.0** · [Changelog](CHANGELOG.md)
 
-An [Agent Skills](https://agentskills.io) skill and a small Python toolkit for linguistics and
-social-science research in which language models read corpus instances: judging word senses,
-dating first attestations, coding documents with a codebook, classifying stance or frames. It
+An [Agent Skills](https://agentskills.io) skill and a small Python toolkit for research in the
+humanities and social sciences that has to work through large amounts of text: language models
+read archival records, newspapers, letters, literary works, court records, interview transcripts
+and other texts item by item, and classify, code, date or judge them. History, literature,
+linguistics, philosophy and intellectual history, religious studies, art history, law, media
+studies, sociology, political science: wherever a claim rests on reading many texts one by one,
+it applies. Many projects in the digital humanities and in AI for the humanities are of this kind. It
 gives your agent a workflow, templates and scripts so that the results can be checked, and it
 says what people have to do themselves.
 
@@ -38,71 +42,66 @@ Update the cmh-corpus-verification skill. If it was installed with the skills CL
 Then just tell your agent:
 
 ```text
-I have a newspaper archive with dates and want to find out from which year "cloud" was used for online computing services. Plan the study with the CMH workflow and tell me what I have to do at each step.
+I have a collection of 19th-century merchants' letters, each with a date, and want to find out from which year telegraphic money transfers are mentioned. Plan the study with the CMH workflow and tell me what I have to do at each step.
 ```
 
-More requests to try:
+"How to use it" below goes through the steps.
 
-```text
-Turn this codebook and a random sample of 300 parliamentary speeches into blind sheets for two annotators.
-Here are the two returned sheets. Compute agreement by class and tell me where the annotators disagree most.
-A model has coded the frames of 20,000 news articles, and 400 randomly drawn articles were coded by people. Correct the frame shares for each year.
-Check that every number in this manuscript can be traced to a results file.
-```
+## How to use it
 
-## Example studies
+### Have three things ready
 
-These are study designs the workflow fits, written out so you can see what each part does. They
-are illustrations, not completed studies.
+1. **A corpus**: digitised text, each item with its source and, ideally, a date. Archival records,
+   newspapers, letters, diaries, local gazetteers, court records, novels, poetry, scriptures,
+   interview or oral-history transcripts and open-ended survey answers all work. Scanned pages must
+   be turned into text first (OCR), and the transcription should be spot-checked.
+2. **A research question**: what is to be read from each item (a category, a theme, a stance, a
+   sense of a word, a type of event), and how the readings add up to a claim (the earliest
+   instance, shares per group, presence or absence, a comparison, or a variable in a statistical model).
+3. **People**: at least two who can independently apply the same written definition. They label
+   far fewer items than the whole corpus, but they cannot be left out.
 
-**1. When did 粉丝 (fěnsī) start to mean "fans"?** *Dating.*
-Code retrieves every sentence with 粉丝 from a dated Chinese newspaper archive, year by year. The
-model decides for each sentence whether it means fans or the bean-thread noodles (粉丝炖白菜
-"noodles stewed with cabbage" against 粉丝排队要签名 "fans queue for autographs"). The result is
-the earliest year with a confirmed "fans" sentence, with that sentence attached; if the archive
-begins in that year, the year is reported as "no later than". People approve the definition,
-label a blind sample, and look at every early hit the triage rules flag.
+### Step by step
 
-**2. How did the senses of "gay" shift during the 20th century?** *Proportions over time.*
-The model labels each occurrence in a historical corpus as "cheerful", "homosexual" or "unclear".
-The result is the share of each sense per decade, corrected with a random sample that people
-labelled in every decade. People define the senses, decide how unclear uses are counted, and
-label the samples.
+Each step says what you do and what you can say to your agent. The agent follows the workflow in
+the skill and stops at each checkpoint that needs your decision.
 
-**3. Is 很 + noun (很中国 "very Chinese", 很绅士 "very gentlemanly") spreading?** *Proportions, comparison across registers.*
-The model decides whether 很 is followed by a noun used as a quality, or by something else
-(很好 "very good", 很多人 "many people"). The result is the share per register and year in
-newspapers, fiction and forums. Differences between registers are reported only after agreement
-has been measured in each register.
+1. **State the question.** Tell the agent: "I have a collection of ... and want to find out ....
+   Plan the study with the CMH workflow and tell me what I have to do at each step." Together you
+   fix the unit of analysis, the property to judge, the claim type and the observation window.
+2. **Write the definitions; you approve them.** "Draft a codebook for my question, with a
+   definition, positive examples, negative examples and borderline cases for each class." You read,
+   edit and approve each entry. The judging script will not use a definition that is not approved.
+3. **Let people try first.** "Draw 200 random items and make blind sheets for two annotators."
+   When the sheets come back: "Compute agreement by class and tell me where the annotators disagree
+   most." If people cannot agree on a class, fix its definition before going on.
+4. **Freeze the protocol.** "Freeze the definitions, prompts and triage rules, and write down what
+   each possible result would mean." If a frozen file is changed later, the checks will catch it.
+5. **Let the model judge, then review.** "Judge every instance with the judge configuration, then
+   send the claims the triage rules flag to the audit layer."
+6. **Measure and correct with human labels.** "Draw another random sample and make blind sheets."
+   When they come back: "Use this sample to measure the error rate of each layer and correct the
+   shares per group."
+7. **Check the numbers, then write.** "Check that every number in this manuscript can be traced
+   to a results file."
 
-**4. Can a dictionary's first citation be pushed earlier?** *Dating, presence.*
-The model checks passages from digitised books and periodicals dated before the dictionary's
-first citation. Earlier attestations are reported with the passage as evidence, after a person
-has confirmed each one. Where none is found, the claim is "not observed before year X", with a
-measured miss rate.
+### Uses across disciplines
 
-**5. How do parliamentary speeches frame immigration?** *Coding, proportions, comparison.*
-The model codes each speech passage with a codebook (economy, security, humanitarian, culture,
-other). The result is the share of each frame per year and per party, corrected with a
-human-coded random sample. People write and approve the codebook, code a pilot first, and
-check agreement on each party's speeches.
+The examples below show how the workflow is used; they are not completed studies. The claim type
+in the first column decides which error matters most; see
+`skills/cmh-corpus-verification/references/scenarios.md`.
 
-**6. When did companies start to commit to carbon neutrality?** *Dating per unit.*
-The model decides whether a passage in an annual report states the company's own commitment
-(with a target year) or only mentions the term. The result is the first report with a
-commitment for each company, and the share of companies with one by year and sector. People
-define what counts as a commitment and rule on borderline wording.
+| The claim you want | Examples | What to watch most |
+|---|---|---|
+| **Earliest instance** (dating) | History: in a collection of 19th-century merchants' letters, the first year a telegraphic money transfer is mentioned.<br>Linguistics: the year from which a word carries a new sense.<br>Art history: the earliest treatise that discusses a painting technique as a technique in its own right. | One false positive pulls the date earlier, so a person confirms every early hit. If the earliest instance falls in the first year of the corpus, it can only be reported as "no later than". |
+| **Shares per group** (proportions, trends) | History: among the disasters recorded in local gazetteers, the shares of floods, droughts and locusts per period.<br>Literature: the share of first-person narration in short stories per decade.<br>Religious studies: the share of sermon passages about the afterlife per period. | One class judged wrong systematically. Measure agreement per class and correct each group's share with a random sample labelled by people. |
+| **Presence or absence** | Intellectual history: whether a question was discussed at all in the writings of a period.<br>Legal history: whether court decisions of a period ever cite a certain kind of reason. | Misses. Report only "not observed", with a miss rate measured on a random sample of the items judged negative. |
+| **Comparison between groups** | Media studies: the stance of newspapers in two countries on the same event.<br>Literature: how two writers talk about money in their letters.<br>Translation studies: how two translations of the same work render forms of address. | Does the model judge both groups equally well? Measure human–model agreement in each group (each language, writer or newspaper); otherwise the comparison may measure the model, not the groups. |
+| **A coded variable in a statistical model** | Sociology: open-ended answers to "why did you not vote?", coded and entered into a regression with age and education.<br>Economic history: contracts coded by type of transaction and analysed together with prices. | Measurement error carries into the coefficients. Keep a random subsample coded by people, correct with it, and report the uncorrected and corrected results side by side. |
 
-**7. Why do people say they did not vote?** *Coded variables in a statistical model.*
-The model codes open-ended survey answers with a codebook of reasons (no time, distrust, no
-suitable candidate, ...). The codes then enter a regression on age and education. Estimates are
-corrected with a human-coded random subsample, and the uncorrected and corrected results are
-reported side by side.
-
-**8. Do newspapers in two countries cover the same event differently?** *Comparison across languages.*
-The model judges each article's stance toward a policy. Stance shares are compared only after
-human–model agreement has been measured separately in each language: a model can be good in one
-language and weak in the other, and then the comparison measures the model, not the press.
+Whatever the discipline, people do the same things: define the object, approve the definitions,
+label blind samples, rule on boundary cases and sign off the conclusions. See "What people have to
+do" below.
 
 ## Our position
 

@@ -7,13 +7,13 @@ so where the audit and the human samples should go.
 
 ## The five claim types
 
-| Claim type | Linguistics examples | Social-science examples | The error that hurts most | What to adapt |
-|---|---|---|---|---|
-| **Earliest instance** (dating) | first attestation of a loanword or a new sense; antedating dictionary citations | the first appearance of a policy term or slogan in parliament or the press | a single false positive moves the date earlier | audit every anchor that triage flags plus a random share of the rest; isolated early hits are a triage rule |
-| **Share per group** (proportion, trend) | share of an old vs a new sense per decade; spread of a construction | framing or stance shares per year; topic shares in speeches | one class judged wrong systematically (random errors average out, bias does not) | measure agreement per class; correct estimates with a human-labelled random sample; stratify spot checks by period |
-| **Presence / absence** | "this sense is not attested before year X" | "this topic is not raised in period P" | misses (false negatives) | never report "absent" without a miss rate from a random sample of the negative pool |
-| **Comparison between groups** | sense distribution across registers; translation equivalents in a parallel corpus | how two outlets or two parliaments frame the same event | different judging quality in the two groups creates a fake difference | measure human–model agreement separately in each group (each language, each outlet) |
-| **Coded variable in a statistical model** | — | model-coded variables used in regression or correlation | measurement error carried into coefficients | correct with a human-labelled sample (difference / prediction-powered style estimators); report sensitivity |
+| Claim type | Examples (by discipline) | The error that hurts most | What to adapt |
+|---|---|---|---|
+| **Earliest instance** (dating) | history: the first mention of a new practice in dated letters or archives; linguistics: the first attestation of a new sense, antedating dictionary citations; art history: the earliest treatise that names a technique | a single false positive moves the date earlier | audit every anchor that triage flags plus a random share of the rest; isolated early hits are a triage rule |
+| **Share per group** (proportion, trend) | history: types of disaster recorded in gazetteers per period; literature: narrative perspective in fiction per decade; religious studies: themes of sermons per period; political science: framing or stance shares per year | one class judged wrong systematically (random errors average out, bias does not) | measure agreement per class; correct estimates with a human-labelled random sample; stratify spot checks by period |
+| **Presence / absence** | intellectual history: "this question is not discussed before period P"; legal history: "this kind of reason is not cited in decisions of period P" | misses (false negatives) | never report "absent" without a miss rate from a random sample of the negative pool |
+| **Comparison between groups** | media studies: how outlets in two countries cover the same event; literature: two writers' letters; translation studies: two translations of one work; linguistics: sense distribution across registers | different judging quality in the two groups creates a fake difference | measure human–model agreement separately in each group (each language, each outlet) |
+| **Coded variable in a statistical model** | sociology: coded open-ended survey answers in a regression; economic history: contracts coded by transaction type and analysed with prices | measurement error carried into coefficients | correct with a human-labelled sample (difference / prediction-powered style estimators); report sensitivity |
 
 ## Defaults per claim type
 

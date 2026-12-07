@@ -1,10 +1,10 @@
 ---
 name: cmh-corpus-verification
-description: Use when language models are to label, classify, date or code instances in a text corpus for linguistics or social-science research (word senses, first attestations, loanwords, neologisms, frames, stance, topics, codebook coding) and the results must hold up to scrutiny; also when planning such a study, choosing or validating a model for it, designing blind human annotation, measuring inter-annotator or human–model agreement, or checking claims and numbers before writing up. 适用于用大语言模型对语料实例做判读、分类、定年或编码，且结论要经得起检验的语言学与社会科学研究。
+description: Use when language models are to label, classify, date or code instances in a text corpus for research in the humanities or social sciences (history, literature, linguistics, philosophy, religious studies, art history, law, media studies, sociology, political science; archives, letters, newspapers, literary works, court records, transcripts, survey answers) and the results must hold up to scrutiny; also when planning such a study, choosing or validating a model for it, designing blind human annotation, measuring inter-annotator or human–model agreement, or checking claims and numbers before writing up. 适用于人文学科与社会科学中用大语言模型大批量判读、分类、定年或编码语料，且结论要经得起检验的研究。
 license: MIT
 compatibility: For any agent that reads Agent Skills (SKILL.md). The scripts need Python 3.11 or later and no third-party packages.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # CMH: Corpus–Model–Human verification
@@ -24,7 +24,9 @@ reference has a `.zh-CN.md` twin. All paths below are relative to the folder tha
 
 ## When to use
 
-- Claims rest on reading corpus instances one by one: a sense, a category, a stance, a frame.
+- Claims rest on reading corpus instances one by one: a category, a theme, a stance, a type of
+  event, the sense of a word. The corpus can be any text: archives, letters, newspapers, literary
+  works, court records, transcripts, survey answers.
 - A model will do most of that reading, and a trained human could apply the same written definition.
 - Blind human samples can be drawn.
 

@@ -1,5 +1,18 @@
 # Changelog / 更新日志
 
+## v1.1.0 (2026-12-07)
+
+Wider scope: the skill is for any research in the humanities and social sciences that reads large
+amounts of text, not only linguistics and social science. 扩大适用范围：凡是人文学科和社会科学里需要大批量处理语料的研究都适用，不再只限于语言学和社会科学。
+
+- README: the "Example studies" section is replaced by "How to use it": what to prepare, the steps
+  with requests to give your agent, and uses across disciplines (history, literature, linguistics,
+  art history, religious studies, intellectual history, legal history, media studies, translation
+  studies, sociology, economic history). README 的“研究示例”改为“使用方法”：要准备什么、每一步对智能体说什么、各学科的用法。
+- `SKILL.md` description and "When to use", `references/scenarios`, `references/workflow`: examples
+  and wording no longer limited to linguistics and social science. 中英两版同步修改。
+- No change to the scripts' behaviour. 脚本行为没有变化。
+
 ## v1.0.0 (2026-11-06)
 
 First public version. 首个公开版本。

@@ -4,7 +4,7 @@
 把逐条判定汇总成结论：定年（最早一例）、比例（逐组占比）、有无（是否观察到）。证据不足就不下结论。
 
   earliest    first attested positive instance per unit (dating, first attestation)
-  proportion  share of positive instances per group (sense shares, framing, stance)
+  proportion  share of positive instances per group (shares of a category, theme, stance or sense)
   presence    whether any positive instance was observed per group
 
 A claim always points at its evidence: `earliest` records the instance id of
